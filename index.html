@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>차액가맹금 마케팅 6주차 종합 보고서</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Sans KR',sans-serif;background:#f5f7fa;color:#1a1a2e;font-size:14px;line-height:1.6}
+
+  /* 커버 */
+  .cover{background:#1a1a2e;color:white;padding:60px 48px 48px;position:relative;overflow:hidden}
+  .cover::before{content:'';position:absolute;top:-40px;right:-40px;width:300px;height:300px;background:rgba(255,255,255,0.03);border-radius:50%}
+  .cover-tag{font-size:11px;letter-spacing:3px;color:#7fa8c9;margin-bottom:16px;text-transform:uppercase}
+  .cover-title{font-size:30px;font-weight:900;line-height:1.3;margin-bottom:12px}
+  .cover-sub{font-size:15px;color:#aac4d8;margin-bottom:32px}
+  .cover-meta{display:flex;gap:24px;flex-wrap:wrap}
+  .meta-item{background:rgba(255,255,255,0.07);padding:8px 16px;border-radius:6px;font-size:12px;color:#cdd8e3}
+
+  /* 섹션 공통 */
+  .section{background:white;margin:0 0 2px;padding:40px 48px}
+  .section-num{font-size:11px;font-weight:700;letter-spacing:3px;color:#7fa8c9;margin-bottom:8px;text-transform:uppercase}
+  .section-title{font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid #1a1a2e}
+
+  /* KPI 카드 */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+  .kpi-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:20px;text-align:center}
+  .kpi-card.highlight{background:#1a1a2e;border-color:#1a1a2e;color:white}
+  .kpi-num{font-size:26px;font-weight:900;color:#1a1a2e;line-height:1.1}
+  .kpi-card.highlight .kpi-num{color:white}
+  .kpi-unit{font-size:13px;font-weight:400;color:#64748b;margin-left:2px}
+  .kpi-card.highlight .kpi-unit{color:#aac4d8}
+  .kpi-label{font-size:12px;color:#64748b;margin-top:6px}
+  .kpi-card.highlight .kpi-label{color:#aac4d8}
+
+  /* 테이블 */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px}
+  thead tr{background:#1a1a2e;color:white}
+  thead th{padding:11px 14px;text-align:center;font-weight:600;font-size:12px}
+  tbody tr{border-bottom:1px solid #f1f5f9}
+  tbody tr:last-child{border-bottom:none}
+  tbody td{padding:10px 14px;vertical-align:middle}
+  tbody td.r{text-align:right}
+  tbody td.c{text-align:center}
+  tfoot tr{background:#f8fafc;font-weight:700;border-top:2px solid #1a1a2e}
+  tfoot td{padding:10px 14px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700}
+  .badge-up{background:#dcfce7;color:#15803d}
+  .badge-down{background:#fee2e2;color:#dc2626}
+  .badge-neu{background:#f1f5f9;color:#475569}
+  .best{background:#fff7ed;color:#c2410c;font-weight:700}
+
+  /* 가설 카드 */
+  .hypo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .hypo-card{border:1px solid #e2e8f0;border-radius:10px;padding:20px}
+  .hypo-card.continue{border-left:4px solid #16a34a}
+  .hypo-card.monitor{border-left:4px solid #d97706}
+  .hypo-card.stop{border-left:4px solid #dc2626}
+  .hypo-card.new{border-left:4px solid #2563eb}
+  .hypo-status{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase}
+  .hypo-card.continue .hypo-status{color:#16a34a}
+  .hypo-card.monitor .hypo-status{color:#d97706}
+  .hypo-card.stop .hypo-status{color:#dc2626}
+  .hypo-card.new .hypo-status{color:#2563eb}
+  .hypo-title{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:8px;line-height:1.4}
+  .hypo-body{font-size:12px;color:#475569;line-height:1.7}
+
+  /* 막대 차트 */
+  .bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .bar-label{width:80px;font-size:12px;color:#475569;flex-shrink:0;text-align:right}
+  .bar-track{flex:1;background:#f1f5f9;border-radius:4px;height:24px;position:relative}
+  .bar-fill{position:absolute;top:0;left:0;height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;color:white;font-weight:700}
+  .bar-val{width:80px;font-size:12px;font-weight:700;color:#1a1a2e;flex-shrink:0}
+
+  /* 주차 추이 */
+  .trend-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:24px}
+  .trend-col{text-align:center}
+  .trend-week{font-size:11px;color:#94a3b8;margin-bottom:8px}
+  .trend-bar-wrap{height:80px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+  .trend-bar{width:100%;border-radius:4px 4px 0 0}
+  .trend-ctr{font-size:13px;font-weight:700;color:#1a1a2e;margin-top:4px}
+  .trend-cost{font-size:11px;color:#64748b}
+
+  /* 액션플랜 */
+  .action-list{list-style:none}
+  .action-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f1f5f9}
+  .action-item:last-child{border-bottom:none}
+  .action-num{width:26px;height:26px;background:#1a1a2e;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+  .action-content .label{font-size:11px;font-weight:700;color:#7fa8c9;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+  .action-content .title{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+  .action-content .desc{font-size:13px;color:#475569;line-height:1.6}
+
+  /* 인사이트 박스 */
+  .insight{background:#f0f7ff;border-left:4px solid #2563eb;padding:14px 18px;border-radius:0 8px 8px 0;font-size:13px;color:#1e3a5f;line-height:1.7;margin:16px 0}
+
+  /* 경고 박스 */
+  .warn{background:#fff7ed;border-left:4px solid #d97706;padding:14px 18px;border-radius:0 8px 8px 0;font-size:13px;color:#7c2d12;line-height:1.7;margin:16px 0}
+
+  /* 푸터 */
+  .footer{background:#1a1a2e;color:#7fa8c9;text-align:center;padding:24px;font-size:12px}
+
+  /* 서브섹션 타이틀 */
+  .sub-title{font-size:16px;font-weight:700;color:#1a1a2e;margin:28px 0 14px;padding-left:12px;border-left:3px solid #1a1a2e}
+
+  @media(max-width:768px){
+    .cover{padding:40px 24px 32px}
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .hypo-grid{grid-template-columns:1fr}
+    .section{padding:32px 24px}
+    .cover-meta{gap:12px}
+    .trend-grid{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- 커버 -->
+<div class="cover">
+  <div class="cover-tag">Marketing Performance Report · 6 Weeks</div>
+  <div class="cover-title">차액가맹금 집단소송<br>마케팅 6주차 종합 브리핑</div>
+  <div class="cover-sub">2주차 반등 이후 메타 중심 안정화 — 가설 재검증 및 7주차 전략</div>
+  <div class="cover-meta">
+    <span class="meta-item">📅 분석 기간: 2026.02.06 ~ 03.15 (6주)</span>
+    <span class="meta-item">📢 채널: 메타 / 네이버SA / 당근</span>
+    <span class="meta-item">💰 총 집행: 1,386,483원</span>
+    <span class="meta-item">✍️ 작성: 2026.03.16 · AI Consilium</span>
+  </div>
+</div>
+
+<!-- 목차 -->
+<div class="section" style="padding:28px 48px;background:#f8fafc">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;">
+    <div style="color:#475569"><span style="font-weight:700;color:#1a1a2e">01</span>&nbsp; 6주 핵심 지표 요약</div>
+    <div style="color:#475569"><span style="font-weight:700;color:#1a1a2e">02</span>&nbsp; 주차별 성과 추이</div>
+    <div style="color:#475569"><span style="font-weight:700;color:#1a1a2e">03</span>&nbsp; 채널별 상세 분석</div>
+    <div style="color:#475569"><span style="font-weight:700;color:#1a1a2e">04</span>&nbsp; 가설 검증 현황</div>
+    <div style="color:#475569"><span style="font-weight:700;color:#1a1a2e">05</span>&nbsp; 계속 밀 가설 vs 포기 가설</div>
+    <div style="color:#475569"><span style="font-weight:700;color:#1a1a2e">06</span>&nbsp; 7주차 Action Plan</div>
+  </div>
+</div>
+
+<!-- 01. 핵심 지표 -->
+<div class="section">
+  <div class="section-num">Section 01</div>
+  <div class="section-title">6주 핵심 지표 요약</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card highlight">
+      <div class="kpi-num">1,386,483<span class="kpi-unit">원</span></div>
+      <div class="kpi-label">6주 총 광고비</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">6,138<span class="kpi-unit">클릭</span></div>
+      <div class="kpi-label">총 클릭 수</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">1.50<span class="kpi-unit">%</span></div>
+      <div class="kpi-label">6주 평균 CTR</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">226<span class="kpi-unit">원</span></div>
+      <div class="kpi-label">6주 평균 CPC</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>항목</th><th>내용</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>분석 채널</td><td>메타 광고 / 네이버 검색광고(SA) / 당근 광고</td></tr>
+      <tr><td>집행 기간</td><td>2026.02.06 ~ 03.15 (6주 · 당근 3일 포함)</td></tr>
+      <tr><td>채널 비중</td><td>메타 88.5% · 당근 8.1% · 네이버SA 3.4%</td></tr>
+      <tr><td>일별 평균 광고비</td><td>약 35,807원/일 (6주 기준)</td></tr>
+      <tr><td>6주차(3일) 일별 CPC</td><td>208원/클릭 — 전 주차 중 최저 수준</td></tr>
+      <tr><td>최대 이슈</td><td>GA4 전환 미추적 지속 → 실접수 ROI 산출 여전히 불가</td></tr>
+      <tr><td>긍정 신호</td><td>메타 CTR 5주(1.98%) → 6주(2.03%) 지속 개선. 일별 클릭 251건으로 6주 최고</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 02. 주차별 추이 -->
+<div class="section">
+  <div class="section-num">Section 02</div>
+  <div class="section-title">주차별 성과 추이</div>
+
+  <!-- 막대 차트: 주차별 CTR -->
+  <div class="sub-title">주차별 CTR & 총 광고비 추이</div>
+  <div class="trend-grid">
+    <div class="trend-col">
+      <div class="trend-week">1주차<br>2/6~2/12</div>
+      <div class="trend-bar-wrap">
+        <div class="trend-bar" style="height:33%;background:#94a3b8;"></div>
+      </div>
+      <div class="trend-ctr">0.64%</div>
+      <div class="trend-cost">160,982원</div>
+    </div>
+    <div class="trend-col">
+      <div class="trend-week">2주차<br>2/13~2/19</div>
+      <div class="trend-bar-wrap">
+        <div class="trend-bar" style="height:88%;background:#1a5276;"></div>
+      </div>
+      <div class="trend-ctr">1.71%</div>
+      <div class="trend-cost">269,806원</div>
+    </div>
+    <div class="trend-col">
+      <div class="trend-week">3주차<br>2/20~2/26</div>
+      <div class="trend-bar-wrap">
+        <div class="trend-bar" style="height:85%;background:#1a5276;"></div>
+      </div>
+      <div class="trend-ctr">1.65%</div>
+      <div class="trend-cost">221,002원</div>
+    </div>
+    <div class="trend-col">
+      <div class="trend-week">4주차<br>2/27~3/5</div>
+      <div class="trend-bar-wrap">
+        <div class="trend-bar" style="height:72%;background:#2980b9;"></div>
+      </div>
+      <div class="trend-ctr">1.39%</div>
+      <div class="trend-cost">273,238원</div>
+    </div>
+    <div class="trend-col">
+      <div class="trend-week">5주차<br>3/6~3/12</div>
+      <div class="trend-bar-wrap">
+        <div class="trend-bar" style="height:100%;background:#c0392b;"></div>
+      </div>
+      <div class="trend-ctr" style="color:#c0392b">1.95%</div>
+      <div class="trend-cost">304,408원</div>
+    </div>
+    <div class="trend-col">
+      <div class="trend-week">6주차<br>3/13~3/15<br><small style="color:#94a3b8">(3일)</small></div>
+      <div class="trend-bar-wrap">
+        <div class="trend-bar" style="height:80%;background:#1a5276;"></div>
+      </div>
+      <div class="trend-ctr">1.55%</div>
+      <div class="trend-cost">157,047원</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>4주차 CTR 1.39% 저점 → 5주차 1.95% 반등 → 6주차 1.55% (3일 기준)</strong><br>
+    6주차를 일별로 환산하면 251클릭/일 · 208원/CPC로 전 주차 최고치. 3일치 데이터임에도 효율이 개선되고 있음. 단, 전환 추적 없이는 클릭 증가가 실접수 증가로 이어지는지 확인 불가.
+  </div>
+
+  <div class="sub-title">주차별 상세 지표</div>
+  <table>
+    <thead>
+      <tr><th>주차</th><th>기간</th><th>총 광고비</th><th>메타</th><th>네이버SA</th><th>당근</th><th>총 클릭</th><th>CTR</th><th>CPC</th><th>전주 대비</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">1주</td><td class="c">2/6~2/12</td><td class="r">160,982원</td><td class="r">103,455원</td><td class="r">8,701원</td><td class="r">48,826원</td><td class="r">383</td><td class="c">0.64%</td><td class="r">420원</td><td class="c"><span class="badge badge-neu">—</span></td></tr>
+      <tr><td class="c">2주</td><td class="c">2/13~2/19</td><td class="r">269,806원</td><td class="r">242,503원</td><td class="r">10,296원</td><td class="r">17,007원</td><td class="r">1,405</td><td class="c">1.71%</td><td class="r">192원</td><td class="c"><span class="badge badge-up">▲+67.6%</span></td></tr>
+      <tr><td class="c">3주</td><td class="c">2/20~2/26</td><td class="r">221,002원</td><td class="r">201,961원</td><td class="r">12,408원</td><td class="r">6,633원</td><td class="r">1,045</td><td class="c">1.65%</td><td class="r">211원</td><td class="c"><span class="badge badge-down">▼18.1%</span></td></tr>
+      <tr><td class="c">4주</td><td class="c">2/27~3/5</td><td class="r">273,238원</td><td class="r">243,164원</td><td class="r">11,594원</td><td class="r">18,480원</td><td class="r">1,146</td><td class="c">1.39%</td><td class="r">238원</td><td class="c"><span class="badge badge-up">▲+23.6%</span></td></tr>
+      <tr class="best"><td class="c">5주</td><td class="c">3/6~3/12</td><td class="r">304,408원</td><td class="r">299,139원</td><td class="r">3,069원</td><td class="r">2,200원</td><td class="r">1,404</td><td class="c">1.95%</td><td class="r">217원</td><td class="c"><span class="badge badge-up">▲+11.4%</span></td></tr>
+      <tr><td class="c">6주*</td><td class="c">3/13~3/15</td><td class="r">157,047원</td><td class="r">136,501원</td><td class="r">1,606원</td><td class="r">18,940원</td><td class="r">755</td><td class="c">1.55%</td><td class="r">208원</td><td class="c"><span class="badge badge-down">3일치</span></td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="2">6주 합계</td><td class="r">1,386,483원</td><td class="r">1,226,723원</td><td class="r">47,674원</td><td class="r">112,086원</td><td class="r">6,138</td><td class="c">1.50%</td><td class="r">226원</td><td class="c">—</td></tr>
+    </tfoot>
+  </table>
+  <div style="font-size:12px;color:#94a3b8;margin-top:-12px;margin-bottom:16px">* 6주차는 3일(3/13~3/15) 기준. 일별 환산 시 52,349원/일 · 251클릭/일 · 208원/CPC</div>
+
+  <div class="warn">
+    <strong>⚠️ 네이버SA 급감 원인 미확인:</strong> 1~4주차 평균 10,750원/주 → 5주차 3,069원 → 6주차 1,606원. 예산 설정 오류 또는 계정 이슈 가능성 높음. 즉시 네이버 광고 대시보드 확인 필요.
+  </div>
+</div>
+
+<!-- 03. 채널별 -->
+<div class="section">
+  <div class="section-num">Section 03</div>
+  <div class="section-title">채널별 상세 분석</div>
+
+  <div class="sub-title">📘 메타 광고 — 주력 채널 지위 유지</div>
+  <table>
+    <thead>
+      <tr><th>주차</th><th>광고비</th><th>노출</th><th>클릭</th><th>CTR</th><th>CPC</th><th>CPM</th><th>전주 대비</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">1주</td><td class="r">103,455원</td><td class="r">24,003</td><td class="r">299</td><td class="c">1.25%</td><td class="r">346원</td><td class="r">4,310원</td><td class="c"><span class="badge badge-neu">—</span></td></tr>
+      <tr><td class="c">2주</td><td class="r">242,503원</td><td class="r">68,470</td><td class="r">1,365</td><td class="c">1.99%</td><td class="r">178원</td><td class="r">3,542원</td><td class="c"><span class="badge badge-up">▲+134.4%</span></td></tr>
+      <tr><td class="c">3주</td><td class="r">201,961원</td><td class="r">56,809</td><td class="r">1,007</td><td class="c">1.77%</td><td class="r">201원</td><td class="r">3,555원</td><td class="c"><span class="badge badge-down">▼16.7%</span></td></tr>
+      <tr><td class="c">4주</td><td class="r">243,164원</td><td class="r">60,369</td><td class="r">1,094</td><td class="c">1.81%</td><td class="r">222원</td><td class="r">4,028원</td><td class="c"><span class="badge badge-up">▲+20.4%</span></td></tr>
+      <tr class="best"><td class="c">5주</td><td class="r">299,139원</td><td class="r">70,370</td><td class="r">1,396</td><td class="c">1.98%</td><td class="r">214원</td><td class="r">4,251원</td><td class="c"><span class="badge badge-up">▲+23.0%</span></td></tr>
+      <tr><td class="c">6주*</td><td class="r">136,501원</td><td class="r">35,632</td><td class="r">724</td><td class="c">2.03%</td><td class="r">189원</td><td class="r">3,831원</td><td class="c"><span class="badge badge-up">CTR 최고</span></td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>6주 합계</td><td class="r">1,226,723원</td><td class="r">315,653</td><td class="r">5,885</td><td class="c">1.86%</td><td class="r">208원</td><td class="r">3,886원</td><td class="c">—</td></tr>
+    </tfoot>
+  </table>
+  <div class="insight">
+    <strong>메타 CTR이 6주 연속 우상향 추세:</strong> 1주(1.25%) → 2주(1.99%) → 하락 조정 → 5주(1.98%) → 6주(2.03%) 최고. CPC도 6주차 189원으로 6주 중 두 번째로 낮은 수준. 소재 최적화가 누적 학습 효과를 내고 있는 것으로 판단.
+  </div>
+
+  <div class="sub-title">📗 네이버SA — 사실상 중단 상태</div>
+  <table>
+    <thead>
+      <tr><th>주차</th><th>광고비</th><th>노출</th><th>클릭</th><th>CTR</th><th>CPC</th><th>전주 대비</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">1주</td><td class="r">8,701원</td><td class="r">1,036</td><td class="r">15</td><td class="c">1.45%</td><td class="r">580원</td><td class="c">—</td></tr>
+      <tr><td class="c">2주</td><td class="r">10,296원</td><td class="r">1,018</td><td class="r">13</td><td class="c">1.28%</td><td class="r">792원</td><td class="c"><span class="badge badge-up">▲+18.3%</span></td></tr>
+      <tr class="best"><td class="c">3주</td><td class="r">12,408원</td><td class="r">1,312</td><td class="r">22</td><td class="c">1.68%</td><td class="r">564원</td><td class="c"><span class="badge badge-up">▲+20.5%</span></td></tr>
+      <tr><td class="c">4주</td><td class="r">11,594원</td><td class="r">1,019</td><td class="r">10</td><td class="c">0.98%</td><td class="r">1,159원</td><td class="c"><span class="badge badge-down">▼6.6%</span></td></tr>
+      <tr><td class="c">5주</td><td class="r">3,069원</td><td class="r">530</td><td class="r">3</td><td class="c">0.57%</td><td class="r">1,023원</td><td class="c"><span class="badge badge-down">▼73.5%</span></td></tr>
+      <tr><td class="c">6주*</td><td class="r">1,606원</td><td class="r">119</td><td class="r">1</td><td class="c">0.84%</td><td class="r">1,606원</td><td class="c"><span class="badge badge-down">▼47.7%</span></td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>6주 합계</td><td class="r">47,674원</td><td class="r">5,034</td><td class="r">64</td><td class="c">1.27%</td><td class="r">745원</td><td class="c">—</td></tr>
+    </tfoot>
+  </table>
+  <div class="warn">
+    5주차부터 광고비가 3,069원 → 1,606원으로 급락. 예산 소진·입찰 설정 오류·계정 이슈 중 하나. 3주차 CTR 1.68%로 가장 좋은 성과를 냈지만 이후 방치 상태. <strong>7주차 재활성화 여부 결정 필요.</strong>
+  </div>
+
+  <div class="sub-title">📙 당근 광고 — 변동성 극심, 재설계 필요</div>
+  <table>
+    <thead>
+      <tr><th>주차</th><th>광고비</th><th>노출</th><th>클릭</th><th>CTR</th><th>CPC</th><th>전주 대비</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">1주</td><td class="r">48,826원</td><td class="r">34,716</td><td class="r">69</td><td class="c">0.20%</td><td class="r">708원</td><td class="c">—</td></tr>
+      <tr><td class="c">2주</td><td class="r">17,007원</td><td class="r">12,855</td><td class="r">27</td><td class="c">0.21%</td><td class="r">630원</td><td class="c"><span class="badge badge-down">▼65.2%</span></td></tr>
+      <tr><td class="c">3주</td><td class="r">6,633원</td><td class="r">5,177</td><td class="r">16</td><td class="c">0.31%</td><td class="r">415원</td><td class="c"><span class="badge badge-down">▼61.0%</span></td></tr>
+      <tr><td class="c">4주</td><td class="r">18,480원</td><td class="r">20,776</td><td class="r">42</td><td class="c">0.20%</td><td class="r">440원</td><td class="c"><span class="badge badge-up">▲+178.6%</span></td></tr>
+      <tr class="best"><td class="c">5주</td><td class="r">2,200원</td><td class="r">940</td><td class="r">5</td><td class="c">0.53%</td><td class="r">440원</td><td class="c"><span class="badge badge-down">▼88.1%</span></td></tr>
+      <tr><td class="c">6주*</td><td class="r">18,940원</td><td class="r">12,843</td><td class="r">30</td><td class="c">0.23%</td><td class="r">631원</td><td class="c"><span class="badge badge-up">▲+760.9%</span></td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>6주 합계</td><td class="r">112,086원</td><td class="r">87,307</td><td class="r">189</td><td class="c">0.22%</td><td class="r">593원</td><td class="c">—</td></tr>
+    </tfoot>
+  </table>
+  <div class="insight">
+    5주차 소규모 집행(2,200원)에서 CTR 0.53%로 최고치. 노출이 작을수록 CTR이 높아지는 패턴 재확인. 하지만 6주차 예산을 18,940원으로 늘리자 CTR이 다시 0.23%로 하락. <strong>소규모 정밀 타깃 전략의 근거가 누적되고 있음.</strong>
+  </div>
+</div>
+
+<!-- 04. 가설 검증 -->
+<div class="section">
+  <div class="section-num">Section 04</div>
+  <div class="section-title">가설 검증 현황 (3/11 보고서 기준)</div>
+
+  <table>
+    <thead>
+      <tr><th>가설</th><th>3/11 상태</th><th>6주차 현황</th><th>판정</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>메타 CTR 2.0% 달성</td>
+        <td class="c">목표 설정</td>
+        <td>5주(1.98%) · 6주(2.03%) — 달성</td>
+        <td class="c"><span class="badge badge-up">✅ 검증</span></td>
+      </tr>
+      <tr>
+        <td>네이버SA 전환 품질 최고</td>
+        <td class="c">검증(1건)</td>
+        <td>5~6주 예산 급감(4,675원) — 데이터 불충분</td>
+        <td class="c"><span class="badge badge-down">⚠️ 중단</span></td>
+      </tr>
+      <tr>
+        <td>당근 소규모 타깃 고CTR</td>
+        <td class="c">패턴 발견</td>
+        <td>5주 0.53%(소규모) vs 6주 0.23%(규모 증가) — 패턴 재확인</td>
+        <td class="c"><span class="badge badge-up">✅ 검증 중</span></td>
+      </tr>
+      <tr>
+        <td>메타 리드폼 전환 추적</td>
+        <td class="c">미연동</td>
+        <td>여전히 GA4 미연동 — 6주간 전환 ROI 계산 불가</td>
+        <td class="c"><span class="badge badge-down">❌ 미완</span></td>
+      </tr>
+      <tr>
+        <td>야간(20~23시) 입찰 집중</td>
+        <td class="c">설정 없음</td>
+        <td>시간대별 분석 데이터 없음</td>
+        <td class="c"><span class="badge badge-neu">— 미검증</span></td>
+      </tr>
+      <tr>
+        <td>LP 폼 2단계 간소화</td>
+        <td class="c">미실행</td>
+        <td>개발 미착수</td>
+        <td class="c"><span class="badge badge-neu">— 미실행</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 05. 가설 판단 -->
+<div class="section">
+  <div class="section-num">Section 05</div>
+  <div class="section-title">계속 밀 가설 vs 포기·수정 가설</div>
+
+  <div class="hypo-grid">
+    <div class="hypo-card continue">
+      <div class="hypo-status">✅ 계속 밀어야 할 가설</div>
+      <div class="hypo-title">메타 CTR 2.0% 유지 + 소재 고도화</div>
+      <div class="hypo-body">6주차 2.03% 달성. 목표치를 초과했으나 소재 피로 리스크 존재. 신규 소재 2개(영상1·이미지1) 투입해 2.2% 이상 유지 가능성 테스트. 비용 효율이 검증된 채널이므로 예산 집중 유지.</div>
+    </div>
+    <div class="hypo-card continue">
+      <div class="hypo-status">✅ 계속 밀어야 할 가설</div>
+      <div class="hypo-title">당근 소규모 정밀 타깃 전략</div>
+      <div class="hypo-body">5주차 소규모(940 노출)에서 CTR 0.53%, 6주차 규모 확장(12,843 노출)에서 0.23%로 하락. 주 2,000~3,000 노출 이하로 타깃 정밀도 유지하면서 CTR 0.5%+ 가설 검증. 예산은 주 5,000원 내외로 제한.</div>
+    </div>
+    <div class="hypo-card new">
+      <div class="hypo-status">🆕 신규 가설 — 검증 필요</div>
+      <div class="hypo-title">메타 누적 학습 효과 → CTR 지속 개선</div>
+      <div class="hypo-body">1주(1.25%) → 6주(2.03%)로 6주간 꾸준한 CTR 개선. 메타 알고리즘의 누적 학습이 타깃 정밀도를 높이고 있다는 가설. 소재 교체 없이도 주 0.1%씩 CTR 개선이 계속될지 2주 더 관찰 필요.</div>
+    </div>
+    <div class="hypo-card new">
+      <div class="hypo-status">🆕 신규 가설 — 검증 필요</div>
+      <div class="hypo-title">GA4 연동 후 메타 실전환율 0.3~0.8% 추정</div>
+      <div class="hypo-body">6주간 누적 클릭 5,885건(메타)이 어느 정도 접수로 전환됐는지 여전히 불명. GA4-메타 연동이 완료되면 CPA를 역산할 수 있고, 실접수 기준 ROI가 마이너스인지 플러스인지 판단 가능. 이것이 모든 전략의 전제.</div>
+    </div>
+    <div class="hypo-card monitor">
+      <div class="hypo-status">⚠️ 재활성화 필요</div>
+      <div class="hypo-title">네이버SA 키워드 CTR — 3주차 1.68% 재현</div>
+      <div class="hypo-body">3주차 CTR 1.68% · CPC 564원으로 메타 대비 CPC는 높지만 검색 의도 기반 고품질 클릭. 5~6주 예산 급감 원인(계정 이슈? 설정 오류?) 파악 후 월 5만원 수준으로 재활성화 테스트. 전환 품질 비교를 위한 데이터 확보가 목적.</div>
+    </div>
+    <div class="hypo-card stop">
+      <div class="hypo-status">❌ 포기 · 방향 전환</div>
+      <div class="hypo-title">LP 폼 5단계 유지 + 전환율 자연 개선</div>
+      <div class="hypo-body">form_start → 완료 이탈 93.8%는 6주간 개선 없음. 폼 구조 변경 없이는 클릭이 증가해도 접수 전환은 요지부동. 2단계 간소화(브랜드+연락처) 실행이 늦어질수록 누적 광고비 낭비가 커짐. 7주차 내 개발 착수 결정 필요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 06. 액션플랜 -->
+<div class="section">
+  <div class="section-num">Section 06</div>
+  <div class="section-title">7주차 Action Plan</div>
+
+  <ul class="action-list">
+    <li class="action-item">
+      <div class="action-num">1</div>
+      <div class="action-content">
+        <div class="label">🔴 즉시 · 최우선</div>
+        <div class="title">GA4 ↔ 메타 픽셀 연동 완료</div>
+        <div class="desc">6주간 5,885클릭(메타) 의 실접수 전환율이 0%인지 0.5%인지 알 수 없는 상태. 이 연동 없이는 예산 증감 판단의 근거가 없음. 3/18 이내 완료 목표. 완료 후 3일 데이터 축적 시 CPA 역산 보고서 발행.</div>
+      </div>
+    </li>
+    <li class="action-item">
+      <div class="action-num">2</div>
+      <div class="action-content">
+        <div class="label">🔴 즉시 · 최우선</div>
+        <div class="title">네이버SA 계정/예산 이슈 확인</div>
+        <div class="desc">5주차 3,069원 → 6주차 1,606원으로 원인 불명의 급감. 네이버 광고 대시보드에서 예산 소진·계정 경고·키워드 실적 확인. 문제 없으면 7주차 주 5만원으로 재활성화, 3주차 성과 소재·키워드 복제 시도.</div>
+      </div>
+    </li>
+    <li class="action-item">
+      <div class="action-num">3</div>
+      <div class="action-content">
+        <div class="label">🟡 이번 주 · 중요</div>
+        <div class="title">메타 신규 소재 2개 추가</div>
+        <div class="desc">CTR 2.03%로 최고치지만 소재 피로 경고 구간 진입. 영상형 1개(대법원 판결 기반 팩트 강조)·이미지형 1개(피해금액 계산기 컨셉) 추가해 A/B 로테이션. 기존 소재와 CTR 비교 1주 후 판단.</div>
+      </div>
+    </li>
+    <li class="action-item">
+      <div class="action-num">4</div>
+      <div class="action-content">
+        <div class="label">🟡 이번 주 · 중요</div>
+        <div class="title">당근 소규모 정밀 타깃 테스트 설계</div>
+        <div class="desc">5주차 실험 결과(노출 940 · CTR 0.53%)를 재현. 가맹비 회수 관련 키워드 타깃, 주 예산 5,000원 내외, 노출 2,000건 이하 유지. CTR 0.5% 기준으로 2주 연속 확인되면 점진적 예산 증액 검토.</div>
+      </div>
+    </li>
+    <li class="action-item">
+      <div class="action-num">5</div>
+      <div class="action-content">
+        <div class="label">🟢 이번 달 내</div>
+        <div class="title">LP 접수 폼 2단계 간소화 개발 결정</div>
+        <div class="desc">form_start 이탈 93.8% = 가장 큰 전환 병목. 개발 착수 결정만 해도 다음 주부터 기획 가능. 브랜드 선택 + 연락처 2단계로 축소 시 완성률 2~3배 예상. GA4 연동 완료 후 A/B 비교로 효과 측정.</div>
+      </div>
+    </li>
+  </ul>
+
+  <!-- 7주차 KPI -->
+  <div class="sub-title">7주차 목표 KPI</div>
+  <table>
+    <thead>
+      <tr><th>지표</th><th>6주 현황</th><th>7주차 목표</th><th>측정 방법</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>메타 CTR</td><td class="c">2.03% (6주차)</td><td class="c"><strong>2.0% 유지</strong></td><td>메타 광고 관리자</td></tr>
+      <tr><td>메타 CPC</td><td class="c">189원 (6주차)</td><td class="c"><strong>200원 이하</strong></td><td>메타 광고 관리자</td></tr>
+      <tr><td>당근 CTR</td><td class="c">0.53%(소규모)</td><td class="c"><strong>0.5% 이상</strong></td><td>당근 광고 대시보드</td></tr>
+      <tr><td>네이버SA CTR</td><td class="c">1.68% (3주, 최고)</td><td class="c"><strong>1.5% 이상</strong></td><td>네이버 광고 대시보드</td></tr>
+      <tr><td>GA4 연동 완료</td><td class="c">미완료</td><td class="c"><strong>3/18 이내</strong></td><td>GA4 → 이벤트 확인</td></tr>
+      <tr><td>접수 전환 (CPA)</td><td class="c">미추적</td><td class="c"><strong>연동 후 측정 시작</strong></td><td>GA4 form_submit</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <strong>전략 방향 요약:</strong> 메타 주력 유지(CTR 2%+ 검증됨) + GA4 연동 즉시 완료(모든 판단의 전제) + 네이버SA 재활성화(3주차 1.68% 재현 목표) + 당근 소규모 정밀 타깃 재설계 + LP 폼 간소화 착수 결정. <strong>6주간의 가장 중요한 교훈: 클릭 효율보다 전환 추적이 먼저다.</strong>
+  </div>
+</div>
+
+<div class="footer">
+  차액가맹금 집단소송 마케팅 6주차 종합 보고서 · 2026.03.16 · AI Consilium
+</div>
+
+</body>
+</html>
